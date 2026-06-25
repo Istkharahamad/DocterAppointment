@@ -1,8 +1,7 @@
-import { createContext } from "react";
 import { doctors } from "../assets/assets";
-export const Appcontext = createContext();
+import { Appcontext } from "./Appcontext";
 
-const Appcontextprovider = (props) => {
+const Appcontextprovider = ({ children }) => {
   const currencySymbole = "$";
 
   const value = {
@@ -11,7 +10,7 @@ const Appcontextprovider = (props) => {
   };
   return (
     <Appcontext.Provider value={value}>
-    {props.children}
+      {children}
     </Appcontext.Provider>
   );
 };

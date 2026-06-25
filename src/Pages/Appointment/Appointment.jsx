@@ -13,14 +13,16 @@ const Appointment = () => {
   const [slotIndex, setSlotIndex] = useState(0);
   const [slotTime, setSlotTime] = useState("");
 
- 
-  const fetchDocInfo = async () => {
+  useEffect(() => {
     const foundDoc = doctors.find((doc) => doc._id === docId);
     setDocInfo(foundDoc);
-  };
+  }, [doctors, docId]);
 
-  
-  const getAvailableSlots = async () => {
+  useEffect(() => {
+    if (!docInfo) {
+      return;
+    }
+
     let today = new Date();
     let allSlots = []; 
 
@@ -56,17 +58,7 @@ const Appointment = () => {
       allSlots.push(stimeSlots);
     }
 
-    setDocSlots(allSlots); 
-  };
-
-  useEffect(() => {
-    fetchDocInfo();
-  }, [doctors, docId]);
-
-  useEffect(() => {
-    if (docInfo) {
-      getAvailableSlots();
-    }
+    setDocSlots(allSlots);
   }, [docInfo]);
 
   return (

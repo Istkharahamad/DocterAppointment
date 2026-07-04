@@ -9,16 +9,12 @@ const Docter = () => {
   const [showFilter, setShowFilter] = useState(false);
   const navigate = useNavigate();
   
-  const applyFilter = () => {
+  useEffect(() => {
     if (speciality) {
       setFilterDoc(doctors.filter((doc) => doc.speciality === speciality));
     } else {
       setFilterDoc(doctors);
     }
-  };
-
-  useEffect(() => {
-    applyFilter();
   }, [doctors, speciality]);
 
   return (
@@ -40,7 +36,7 @@ const Docter = () => {
                 : navigate("/doctor/General physician")
             }
             className={`w-[94vw] sm:w-auto pl-3 py-1.5 pr-16 border border-gray-300 rounded transition-all cursor-pointer ${
-              speciality === " General Physician"
+              speciality === "General physician"
                 ? "bg-indigo-100 text-black"
                 : ""
             }`}>
